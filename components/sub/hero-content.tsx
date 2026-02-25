@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { SparklesIcon } from "@heroicons/react/24/solid";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -15,15 +15,15 @@ export const HeroContent = () => {
   const images = ["/hero-bg.svg"];
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const nextImage = () =>
-    setCurrentIndex((prev) => (prev + 1) % images.length);
+  const nextImage = useCallback(
+    () => setCurrentIndex((prev) => (prev + 1) % images.length),
+    [images.length]
+  );
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextImage();
-    }, 5000);
+    const interval = setInterval(nextImage, 5000);
     return () => clearInterval(interval);
-  }, []);
+  }, [nextImage]);
 
   return (
     <motion.div
